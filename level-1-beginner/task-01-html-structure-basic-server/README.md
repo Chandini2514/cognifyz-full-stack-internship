@@ -1,57 +1,128 @@
-# Task 1: HTML Structure and Basic Server Interaction
+# StudentHub – Student Registration System
 
+A beginner-friendly server-rendered web application built for **Task 1: HTML Structure and Basic Server Interaction** of the **Cognifyz Technologies Full Stack Development Internship**.
+
+---
+
+## Internship Task Details
+
+- **Internship:** Cognifyz Technologies – Full Stack Development
 - **Level:** Level 1 – Beginner
-- **Completion Status:** `Not Started`
+- **Task:** Task 1 – HTML Structure and Basic Server Interaction
+- **Project Name:** StudentHub – Student Registration System
+- **Repository:** [Chandini2514/cognifyz-full-stack-internship](https://github.com/Chandini2514/cognifyz-full-stack-internship)
 
 ---
 
-## Internship Objective
+## Project Description
 
-- Create HTML forms.
-- Set up a Node.js server using Express.
-- Create server endpoints to handle form submissions.
-- Use server-side rendering with EJS.
+StudentHub allows students to fill out and submit a registration form in the browser. The Node.js + Express.js backend parses the submitted URL-encoded form payload, validates the inputs on the server, and renders a dynamic confirmation page using EJS templates without storing data permanently.
 
 ---
 
-## Required Features
+## Technologies Used
 
-- Semantic HTML form with clear labels, input types, and submit action.
-- Express.js HTTP server serving the form page and handling POST/GET submissions.
-- Server-side rendering using EJS templates to display submitted data back to the user.
-- Basic request parsing (`express.urlencoded`) and clean route responses.
-
----
-
-## Planned Implementation
-
-> Implementation has not started yet. No application files or dependencies exist in this folder.
-
-1. Initialize an isolated Node.js project (`package.json`) inside `task-01-html-structure-basic-server/`.
-2. Configure Express with EJS as the view engine and set up a `views/` directory.
-3. Build the HTML form view (`GET /`) and form submission endpoint (`POST /submit` or equivalent) to process input and render an EJS response page.
-4. Verify server startup and form submission flow end to end.
+- **HTML5** – Semantic form structure, labels, input types, and native required validation
+- **CSS3** – Responsive layout, typography, cards, rounded inputs, hover transitions
+- **JavaScript (ES6+)** – Express server logic and validation functions
+- **Node.js** – Server runtime environment
+- **Express.js** – HTTP routing, static file serving, and form body parsing
+- **EJS** – Server-side HTML templating with automatic HTML escaping (`<%= %>`)
+- **npm** – Package and script management
 
 ---
 
-## Technologies (To Be Decided When Implementation Begins)
+## Features
 
-- Runtime & Server: Node.js, Express (planned)
-- View Engine: EJS (planned)
-- Markup: HTML5
+- Semantic, responsive student registration form (`views/index.ejs`) with:
+  - Student Full Name
+  - Email Address
+  - Phone Number
+  - College Name
+  - Course Selection dropdown
+  - Gender Selection radio group
+  - Submit Registration button
+- Express server (`server.js`) handling:
+  - `GET /` to render the registration page
+  - `POST /register` to validate inputs and render `views/success.ejs`
+  - `GET /register` redirect back to `/`
+  - Graceful `404` and `500` handling without exposing raw server errors
+- Server-side validation checking required fields, name/college length, email format, phone digit count (10–15 digits), and allowed course/gender options
+- Form input preservation and clear error banners when invalid data is submitted
+- Dynamic confirmation page (`views/success.ejs`) escaping user-submitted values safely via `<%= %>` and providing a link back to the registration page
 
 ---
 
-## Testing Checklist
+## Folder Structure
 
-- [ ] Server starts cleanly on the configured port without errors.
-- [ ] `GET` route renders the HTML form via EJS.
-- [ ] Submitting the form sends data to the Express POST endpoint.
-- [ ] Server renders the submitted values accurately using an EJS template.
-- [ ] Missing or empty fields are handled gracefully without crashing the server.
+```text
+task-01-html-structure-basic-server/
+├── public/
+│   └── css/
+│       └── style.css
+├── views/
+│   ├── index.ejs
+│   └── success.ejs
+├── server.js
+├── package.json
+└── README.md
+```
 
 ---
 
-## Learning Notes
+## Installation Instructions
 
-> Add personal notes, challenges, and key takeaways here during and after Task 1 implementation.
+1. Navigate to the Task 1 folder:
+   ```bash
+   cd level-1-beginner/task-01-html-structure-basic-server
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+---
+
+## How to Run the Project
+
+Start the Express server:
+
+```bash
+npm start
+```
+
+Open the application in your browser at:
+
+- **Localhost URL:** `http://localhost:3000`
+
+---
+
+## How the Application Works
+
+1. The browser sends a `GET /` request to the Express server.
+2. Express renders `views/index.ejs` and serves static styling from `public/css/style.css`.
+3. When the student submits the form, the browser sends an HTTP `POST /register` request containing URL-encoded form data.
+4. `express.urlencoded({ extended: false })` parses the request body into `req.body`.
+5. `validateRegistration(req.body)` checks every field on the server:
+   - If validation fails, Express responds with status `400` and re-renders `views/index.ejs` with helpful error messages and preserved inputs.
+   - If validation passes, Express renders `views/success.ejs` with the sanitized `student` object and a confirmation timestamp.
+
+---
+
+## Screenshots
+
+> Add screenshots after running the application locally:
+
+- **Registration Form (Desktop & Mobile):** `<!-- Add screenshot path or image link here -->`
+- **Validation Error Feedback:** `<!-- Add screenshot path or image link here -->`
+- **Confirmation Success Page:** `<!-- Add screenshot path or image link here -->`
+
+---
+
+## Learning Outcomes
+
+- Structuring accessible HTML5 forms with proper `<label>`, `<fieldset>`, `<legend>`, and input validation attributes.
+- Setting up an Express.js server with static file serving and `express.urlencoded` middleware.
+- Understanding the difference between `GET` (fetching pages) and `POST` (submitting form payloads).
+- Rendering dynamic HTML pages on the server with EJS and escaping user input with `<%= %>`.
+- Applying server-side validation as a second layer of defense even when HTML5 client attributes are bypassed.

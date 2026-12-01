@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Successful – StudentHub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <span class="brand-badge">StudentHub</span>
+      <h1>Student Registration System</h1>
+      <p>Cognifyz Full Stack Internship &middot; Task 1</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card success-card" aria-labelledby="success-heading">
+      <div class="success-banner">
+        <div class="success-icon" aria-hidden="true">&#10003;</div>
+        <div>
+          <h2 id="success-heading">Registration Submitted Successfully!</h2>
+          <p>Thank you, <strong><%= student.fullName %></strong>. Here is a summary of your submitted details.</p>
+        </div>
+      </div>
+
+      <dl class="details-list">
+        <div class="detail-item">
+          <dt>Student Full Name</dt>
+          <dd><%= student.fullName %></dd>
+        </div>
+        <div class="detail-item">
+          <dt>Email Address</dt>
+          <dd><%= student.email %></dd>
+        </div>
+        <div class="detail-item">
+          <dt>Phone Number</dt>
+          <dd><%= student.phone %></dd>
+        </div>
+        <div class="detail-item">
+          <dt>College Name</dt>
+          <dd><%= student.college %></dd>
+        </div>
+        <div class="detail-item">
+          <dt>Selected Course</dt>
+          <dd><%= student.course %></dd>
+        </div>
+        <div class="detail-item">
+          <dt>Gender</dt>
+          <dd><%= student.gender %></dd>
+        </div>
+        <div class="detail-item">
+          <dt>Submitted At</dt>
+          <dd><%= student.registeredAt %></dd>
+        </div>
+      </dl>
+
+      <div class="form-actions">
+        <a href="/" class="btn btn-primary">Back to Registration Form</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>StudentHub &copy; 2026 &middot; Built with HTML5, CSS3, Express.js &amp; EJS</p>
+  </footer>
+</body>
+</html>

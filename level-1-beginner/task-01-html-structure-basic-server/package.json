@@ -1,0 +1,23 @@
+{
+  "name": "studenthub-registration-system",
+  "version": "1.0.0",
+  "description": "StudentHub – Student Registration System for Cognifyz Full Stack Development Internship (Task 1)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "cognifyz",
+    "internship",
+    "express",
+    "ejs",
+    "nodejs",
+    "student-registration"
+  ],
+  "author": "Chandini2514",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}
