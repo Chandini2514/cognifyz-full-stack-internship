@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudentHub – Interactive Registration &amp; Validation (Task 2)</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/validation.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div style="display: flex; justify-content: center; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.65rem;">
+        <span class="brand-badge">StudentHub &middot; Task 2</span>
+        <span
+          style="display: inline-block; background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(167, 243, 208, 0.55); color: #ecfdf5; font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 999px;"
+        >
+          Session Registrations: <%= registrations.length %>
+        </span>
+      </div>
+      <h1>Student Registration System</h1>
+      <p>Client-Side Interaction, Independent Server Validation &amp; Temporary Memory Storage</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="form-heading">
+      <div class="card-header">
+        <h2 id="form-heading">Student Registration Form</h2>
+        <p>Complete all fields below. Inputs are checked in real time by JavaScript and verified again on the Express server.</p>
+      </div>
+
+      <!-- Inline-styled notice explaining dual validation layers -->
+      <div
+        style="background-color: #eff6ff; border-left: 4px solid #2563eb; color: #1e3a8a; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.9rem; margin-bottom: 1.25rem;"
+      >
+        <strong>Dual Validation Enabled:</strong> Browser JavaScript gives instant feedback, while Express independently validates every request before temporary storage.
+      </div>
+
+      <% if (errorList && errorList.length > 0) { %>
+        <div id="serverErrorSummary" class="alert-error" role="alert" aria-live="polite">
+          <h3>Server Validation Failed:</h3>
+          <ul>
+            <% errorList.forEach((error) => { %>
+              <li><%= error %></li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <div id="clientErrorSummary" class="alert-error is-hidden" role="alert" aria-live="polite">
+        <h3>Please review the highlighted fields:</h3>
+        <ul id="clientErrorList"></ul>
+      </div>
+
+      <div id="formProgress" class="form-progress" aria-live="polite">
+        Fill in all 6 required fields to complete registration.
+      </div>
+
+      <form id="registrationForm" action="/register" method="POST" class="registration-form">
+        <div class="form-group">
+          <label for="fullName">Full Name <span class="required">*</span></label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            class="<%= errorsByField.fullName ? 'is-invalid' : '' %>"
+            value="<%= formData.fullName || '' %>"
+            placeholder="e.g., Chandini Sharma"
+            minlength="2"
+            maxlength="100"
+            required
+          >
+          <small id="fullNameFeedback" class="field-feedback <%= errorsByField.fullName ? 'feedback-error' : '' %>">
+            <%= errorsByField.fullName || 'Enter your first and last name (2–100 characters).' %>
+          </small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="<%= errorsByField.email ? 'is-invalid' : '' %>"
+              value="<%= formData.email || '' %>"
+              placeholder="e.g., student@example.com"
+              required
+            >
+            <small id="emailFeedback" class="field-feedback <%= errorsByField.email ? 'feedback-error' : '' %>">
+              <%= errorsByField.email || 'Use a valid email format like name@domain.com.' %>
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number <span class="required">*</span></label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              class="<%= errorsByField.phone ? 'is-invalid' : '' %>"
+              value="<%= formData.phone || '' %>"
+              placeholder="e.g., +91 98765 43210"
+              pattern="[0-9+\-\s()]{10,20}"
+              title="Enter a valid phone number containing 10 to 15 digits"
+              required
+            >
+            <small id="phoneFeedback" class="field-feedback <%= errorsByField.phone ? 'feedback-error' : '' %>">
+              <%= errorsByField.phone || 'Include 10 to 15 digits (spaces, +, -, () allowed).' %>
+            </small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="college">College Name <span class="required">*</span></label>
+          <input
+            type="text"
+            id="college"
+            name="college"
+            class="<%= errorsByField.college ? 'is-invalid' : '' %>"
+            value="<%= formData.college || '' %>"
+            placeholder="e.g., National Institute of Technology"
+            minlength="2"
+            maxlength="150"
+            required
+          >
+          <small id="collegeFeedback" class="field-feedback <%= errorsByField.college ? 'feedback-error' : '' %>">
+            <%= errorsByField.college || 'Enter your college or university name.' %>
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="course">Course <span class="required">*</span></label>
+          <select
+            id="course"
+            name="course"
+            class="<%= errorsByField.course ? 'is-invalid' : '' %>"
+            required
+          >
+            <option value="" disabled <%= !formData.course ? 'selected' : '' %>>-- Select your course --</option>
+            <% courses.forEach((courseOption) => { %>
+              <option
+                value="<%= courseOption %>"
+                <%= formData.course === courseOption ? 'selected' : '' %>
+              >
+                <%= courseOption %>
+              </option>
+            <% }) %>
+          </select>
+          <small id="courseFeedback" class="field-feedback <%= errorsByField.course ? 'feedback-error' : '' %>">
+            <%= errorsByField.course || 'Choose one of the available programs.' %>
+          </small>
+        </div>
+
+        <fieldset id="genderGroup" class="fieldset-group <%= errorsByField.gender ? 'is-invalid' : '' %>">
+          <legend>Gender <span class="required">*</span></legend>
+          <div class="radio-grid">
+            <% genders.forEach((genderOption, index) => { %>
+              <label class="radio-option" for="gender-<%= index %>">
+                <input
+                  type="radio"
+                  id="gender-<%= index %>"
+                  name="gender"
+                  value="<%= genderOption %>"
+                  <%= formData.gender === genderOption ? 'checked' : '' %>
+                  <%= index === 0 ? 'required' : '' %>
+                >
+                <span><%= genderOption %></span>
+              </label>
+            <% }) %>
+          </div>
+          <small id="genderFeedback" class="field-feedback <%= errorsByField.gender ? 'feedback-error' : '' %>">
+            <%= errorsByField.gender || 'Select one option.' %>
+          </small>
+        </fieldset>
+
+        <div class="form-actions action-row">
+          <button type="submit" class="btn btn-primary">Submit Registration</button>
+          <button type="button" id="resetFormBtn" class="btn btn-secondary">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card storage-card" aria-labelledby="storage-heading">
+      <div class="card-header">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <h2 id="storage-heading">Temporary Session Storage</h2>
+          <span
+            style="background-color: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 999px; padding: 0.2rem 0.75rem; font-size: 0.82rem; font-weight: 700;"
+          >
+            <%= registrations.length %> <%= registrations.length === 1 ? 'Record' : 'Records' %> Stored
+          </span>
+        </div>
+        <p style="margin-top: 0.35rem; color: #b45309; font-size: 0.88rem; font-weight: 500;">
+          Note: Registrations are kept in temporary server memory only and will be cleared automatically when the server restarts.
+        </p>
+      </div>
+
+      <% if (registrations.length === 0) { %>
+        <p class="empty-state">No students registered in this server session yet. Submit the form above to add a record.</p>
+      <% } else { %>
+        <div class="table-wrapper">
+          <table class="records-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>College</th>
+                <th>Course</th>
+                <th>Gender</th>
+                <th>Registered At</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% registrations.forEach((entry) => { %>
+                <tr>
+                  <td><%= entry.id %></td>
+                  <td><%= entry.fullName %></td>
+                  <td><%= entry.email %></td>
+                  <td><%= entry.phone %></td>
+                  <td><%= entry.college %></td>
+                  <td><%= entry.course %></td>
+                  <td><%= entry.gender %></td>
+                  <td><%= entry.registeredAt %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>StudentHub &copy; 2026 &middot; Cognifyz Full Stack Internship &middot; Task 2</p>
+  </footer>
+</body>
+</html>

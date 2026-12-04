@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Confirmed – StudentHub (Task 2)</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <span class="brand-badge">StudentHub &middot; Task 2</span>
+      <h1>Student Registration System</h1>
+      <p>Server-Side Validation &amp; Temporary In-Memory Confirmation</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card success-card" aria-labelledby="success-heading">
+      <div class="success-banner">
+        <div class="success-icon" aria-hidden="true">&#10003;</div>
+        <div>
+          <h2 id="success-heading">Registration Validated &amp; Saved for This Session!</h2>
+          <p>
+            Welcome, <strong><%= student.fullName %></strong>. Your submission passed server-side validation
+            and was assigned temporary record ID <strong>#<%= student.id %></strong>.
+          </p>
+        </div>
+      </div>
+
+      <div
+        style="background-color: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 0.8rem 1rem; border-radius: 8px; font-size: 0.9rem; margin-bottom: 1.25rem;"
+      >
+        <strong>Temporary Storage Reminder:</strong> This record is held in server RAM only and is not saved to a database. Restarting the Node.js server clears all records.
+      </div>
+
+      <dl class="details-list">
+        <div class="detail-item">
+          <dt>Session Record ID</dt>
+          <dd>#<%= student.id %></dd>
+        </div>
+        <div class="detail-item">
+          <dt>Full Name</dt>
+          <dd><%= student.fullName %></dd>
+        </div>
+        <div class="detail-item">
+          <dt>Email Address</dt>
+          <dd><%= student.email %></dd>
+        </div>
+        <div class="detail-item">
+          <dt>Phone Number</dt>
+          <dd><%= student.phone %></dd>
+        </div>
+        <div class="detail-item">
+          <dt>College Name</dt>
+          <dd><%= student.college %></dd>
+        </div>
+        <div class="detail-item">
+          <dt>Course</dt>
+          <dd><%= student.course %></dd>
+        </div>
+        <div class="detail-item">
+          <dt>Gender</dt>
+          <dd><%= student.gender %></dd>
+        </div>
+        <div class="detail-item">
+          <dt>Registered At</dt>
+          <dd><%= student.registeredAt %></dd>
+        </div>
+      </dl>
+
+      <div class="form-actions">
+        <a href="/" class="btn btn-primary">Register Another Student</a>
+      </div>
+    </section>
+
+    <section class="card storage-card" aria-labelledby="session-list-heading">
+      <div class="card-header">
+        <h2 id="session-list-heading">All Session Registrations (<%= registrations.length %>)</h2>
+        <p>Every validated registration submitted during the current server run appears below.</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>College</th>
+              <th>Course</th>
+              <th>Gender</th>
+              <th>Registered At</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% registrations.forEach((entry) => { %>
+              <tr>
+                <td><%= entry.id %></td>
+                <td><%= entry.fullName %></td>
+                <td><%= entry.email %></td>
+                <td><%= entry.phone %></td>
+                <td><%= entry.college %></td>
+                <td><%= entry.course %></td>
+                <td><%= entry.gender %></td>
+                <td><%= entry.registeredAt %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>StudentHub &copy; 2026 &middot; Cognifyz Full Stack Internship &middot; Task 2</p>
+  </footer>
+</body>
+</html>

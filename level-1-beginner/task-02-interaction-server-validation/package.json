@@ -1,0 +1,24 @@
+{
+  "name": "studenthub-task2-validation-storage",
+  "version": "1.0.0",
+  "description": "StudentHub – Student Registration System with Client/Server Validation and Temporary Storage (Task 2)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "cognifyz",
+    "internship",
+    "express",
+    "ejs",
+    "validation",
+    "in-memory-storage",
+    "student-registration"
+  ],
+  "author": "Chandini2514",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}
