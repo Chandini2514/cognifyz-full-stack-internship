@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudentHub – Student Management Dashboard (Task 5)</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <header class="dashboard-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">SH</span>
+        <div>
+          <h1>StudentHub Management Dashboard</h1>
+          <p>RESTful CRUD API &amp; Fetch API Integration &middot; Task 5</p>
+        </div>
+      </div>
+
+      <div class="header-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Total Students</span>
+          <strong id="totalCountBadge">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Showing</span>
+          <strong id="visibleCountBadge">0</strong>
+        </div>
+        <button type="button" id="refreshBtn" class="btn btn-outline-light">
+          Refresh List
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container dashboard-main">
+    <!-- Toast / Notification Banner -->
+    <div id="notificationBanner" class="notification is-hidden" role="status" aria-live="polite">
+      <div class="notification-body">
+        <strong id="notificationTitle"></strong>
+        <p id="notificationMessage"></p>
+        <ul id="notificationErrors" class="notification-errors is-hidden"></ul>
+      </div>
+      <button type="button" id="dismissNotificationBtn" class="notification-close" aria-label="Dismiss notification">
+        &times;
+      </button>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- Left Column: Add / Edit Student Form -->
+      <section class="panel form-panel" aria-labelledby="formHeading">
+        <div class="panel-header">
+          <h2 id="formHeading">Register New Student</h2>
+          <p id="formSubtitle">Submit details to create a record via <code>POST /api/students</code>.</p>
+        </div>
+
+        <form id="studentForm" class="student-form" novalidate>
+          <input type="hidden" id="editingStudentId" value="">
+
+          <div class="form-group">
+            <label for="fullName">Full Name <span class="required">*</span></label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="e.g., Chandini Sharma"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="e.g., chandini@example.com"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number <span class="required">*</span></label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="e.g., 9876543210"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="college">College Name <span class="required">*</span></label>
+            <input
+              type="text"
+              id="college"
+              name="college"
+              placeholder="e.g., National Institute of Technology"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="course">Course <span class="required">*</span></label>
+            <select id="course" name="course" required>
+              <option value="">-- Select Course --</option>
+              <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+              <option value="Bachelor of Computer Applications (BCA)">Bachelor of Computer Applications (BCA)</option>
+              <option value="B.Sc Information Technology">B.Sc Information Technology</option>
+              <option value="Master of Computer Applications (MCA)">Master of Computer Applications (MCA)</option>
+              <option value="Full Stack Web Development">Full Stack Web Development</option>
+              <option value="Data Science & AI">Data Science &amp; AI</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submitBtn" class="btn btn-primary">Add Student</button>
+            <button type="button" id="cancelEditBtn" class="btn btn-secondary is-hidden">Cancel Edit</button>
+          </div>
+        </form>
+
+        <div class="storage-note">
+          <strong>Temporary Storage Note:</strong> Student records live in server memory during this running session and reset if the server restarts.
+        </div>
+      </section>
+
+      <!-- Right Column: Search, Filter & Records Table -->
+      <section class="panel records-panel" aria-labelledby="recordsHeading">
+        <div class="panel-header records-header">
+          <div>
+            <h2 id="recordsHeading">Student Records</h2>
+            <p>Live records fetched from <code>GET /api/students</code>.</p>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group search-group">
+            <label for="searchInput" class="sr-only">Search by name or email</label>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search by student name or email..."
+            >
+          </div>
+
+          <div class="control-group">
+            <label for="courseFilter" class="sr-only">Filter by course</label>
+            <select id="courseFilter">
+              <option value="">All Courses</option>
+              <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+              <option value="Bachelor of Computer Applications (BCA)">Bachelor of Computer Applications (BCA)</option>
+              <option value="B.Sc Information Technology">B.Sc Information Technology</option>
+              <option value="Master of Computer Applications (MCA)">Master of Computer Applications (MCA)</option>
+              <option value="Full Stack Web Development">Full Stack Web Development</option>
+              <option value="Data Science & AI">Data Science &amp; AI</option>
+            </select>
+          </div>
+
+          <button type="button" id="clearFiltersBtn" class="btn btn-secondary btn-sm">
+            Reset Filters
+          </button>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="loading-box is-hidden" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Syncing with StudentHub API...</span>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state is-hidden">
+          <h3>No student records found</h3>
+          <p id="emptyStateText">Add a new student using the form or adjust your search and course filters.</p>
+        </div>
+
+        <!-- Student Table -->
+        <div id="tableWrapper" class="table-wrapper">
+          <table class="students-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>College</th>
+                <th>Course</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Accessible Delete Confirmation Dialog -->
+  <dialog id="deleteDialog" class="confirm-dialog" aria-labelledby="deleteDialogTitle">
+    <h3 id="deleteDialogTitle">Confirm Student Deletion</h3>
+    <p id="deleteDialogMessage"></p>
+    <div class="dialog-actions">
+      <button type="button" id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
+      <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Delete Student</button>
+    </div>
+  </dialog>
+
+  <footer class="dashboard-footer">
+    <div class="container">
+      <p>StudentHub &copy; 2026 &middot; Cognifyz Full Stack Internship &middot; Task 5 (REST API + Fetch CRUD)</p>
+    </div>
+  </footer>
+</body>
+</html>

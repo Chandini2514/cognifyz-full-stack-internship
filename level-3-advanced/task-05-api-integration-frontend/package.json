@@ -1,0 +1,23 @@
+{
+  "name": "studenthub-task5-rest-api-dashboard",
+  "version": "1.0.0",
+  "description": "StudentHub – Student Management Dashboard with Express REST API and Fetch API CRUD (Task 5)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "cognifyz",
+    "internship",
+    "rest-api",
+    "crud",
+    "fetch-api",
+    "express",
+    "nodejs"
+  ],
+  "author": "Chandini2514",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
