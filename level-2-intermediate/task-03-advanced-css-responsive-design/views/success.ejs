@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Confirmed – StudentHub Portal</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg portal-navbar" aria-label="Confirmation Navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+        <span class="brand-logo-mark" aria-hidden="true">SH</span>
+        <span class="brand-logo-text">StudentHub</span>
+      </a>
+      <a href="/#register" class="btn btn-sm btn-portal-outline-dark">Back to Portal</a>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1 section-padding section-tinted">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-9">
+          <section class="portal-form-card mb-4" aria-labelledby="success-heading">
+            <div class="success-banner mb-4">
+              <div class="success-icon" aria-hidden="true">&#10003;</div>
+              <div>
+                <h1 id="success-heading" class="h4 fw-bold mb-1">Registration Confirmed!</h1>
+                <p class="mb-0">
+                  Thank you, <strong><%= student.fullName %></strong>. Your submission passed server validation and was recorded as session entry <strong>#<%= student.id %></strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="alert alert-warning small mb-4" role="note">
+              <strong>Temporary Storage Note:</strong> This registration is stored in server RAM only and will be cleared when the server restarts.
+            </div>
+
+            <dl class="details-list mb-4">
+              <div class="detail-item">
+                <dt>Session Record ID</dt>
+                <dd>#<%= student.id %></dd>
+              </div>
+              <div class="detail-item">
+                <dt>Full Name</dt>
+                <dd><%= student.fullName %></dd>
+              </div>
+              <div class="detail-item">
+                <dt>Email Address</dt>
+                <dd><%= student.email %></dd>
+              </div>
+              <div class="detail-item">
+                <dt>Phone Number</dt>
+                <dd><%= student.phone %></dd>
+              </div>
+              <div class="detail-item">
+                <dt>College Name</dt>
+                <dd><%= student.college %></dd>
+              </div>
+              <div class="detail-item">
+                <dt>Course</dt>
+                <dd><%= student.course %></dd>
+              </div>
+              <div class="detail-item">
+                <dt>Gender</dt>
+                <dd><%= student.gender %></dd>
+              </div>
+              <div class="detail-item">
+                <dt>Registered At</dt>
+                <dd><%= student.registeredAt %></dd>
+              </div>
+            </dl>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a href="/#register" class="btn btn-portal-primary">Register Another Student</a>
+              <a href="/#courses" class="btn btn-outline-secondary">Browse Courses</a>
+            </div>
+          </section>
+
+          <section class="portal-form-card" aria-labelledby="session-list-heading">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <h2 id="session-list-heading" class="h5 fw-bold mb-0">
+                All Session Registrations (<%= registrations.length %>)
+              </h2>
+              <span class="badge rounded-pill text-bg-primary px-3 py-2">Temporary Memory</span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 portal-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>College</th>
+                    <th>Course</th>
+                    <th>Gender</th>
+                    <th>Registered At</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% registrations.forEach((entry) => { %>
+                    <tr>
+                      <td><%= entry.id %></td>
+                      <td><%= entry.fullName %></td>
+                      <td><%= entry.email %></td>
+                      <td><%= entry.phone %></td>
+                      <td><%= entry.college %></td>
+                      <td><%= entry.course %></td>
+                      <td><%= entry.gender %></td>
+                      <td><%= entry.registeredAt %></td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="portal-footer py-4">
+    <div class="container text-center">
+      <p class="mb-0 footer-text">&copy; 2026 StudentHub Portal &middot; Cognifyz Internship Task 3</p>
+    </div>
+  </footer>
+</body>
+</html>

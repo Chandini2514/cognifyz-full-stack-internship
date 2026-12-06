@@ -1,0 +1,84 @@
+/* Mobile Breakpoint: 320px to 576px */
+@media (max-width: 576px) {
+  .hero-section {
+    padding: 3.5rem 0 3.25rem;
+    text-align: center;
+  }
+
+  .hero-cta-group {
+    justify-content: center;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+
+  .hero-metrics-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+
+  .section-padding {
+    padding: 3.25rem 0;
+  }
+
+  .portal-form-card {
+    padding: 1.25rem;
+    border-radius: 14px;
+  }
+
+  .radio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .success-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .detail-item {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .detail-item dd {
+    text-align: left;
+  }
+
+  .back-to-top-btn {
+    right: 0.9rem;
+    bottom: 0.9rem;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Tablet Breakpoint: 577px to 991px */
+@media (min-width: 577px) and (max-width: 991px) {
+  .hero-section {
+    padding: 4.5rem 0 4rem;
+  }
+
+  .section-padding {
+    padding: 4rem 0;
+  }
+
+  .about-benefits-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .portal-form-card {
+    padding: 1.75rem;
+  }
+}
+
+/* Desktop Breakpoint: 992px and above */
+@media (min-width: 992px) {
+  .hero-section {
+    padding: 6rem 0 5.5rem;
+  }
+
+  .section-padding {
+    padding: 5.25rem 0;
+  }
+}

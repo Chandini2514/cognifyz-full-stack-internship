@@ -1,0 +1,25 @@
+{
+  "name": "studenthub-task3-responsive-portal",
+  "version": "1.0.0",
+  "description": "StudentHub – Responsive Multi-Section Student Registration Portal using Bootstrap 5 & Advanced CSS (Task 3)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "cognifyz",
+    "internship",
+    "bootstrap-5",
+    "responsive-design",
+    "css3",
+    "express",
+    "ejs",
+    "student-registration"
+  ],
+  "author": "Chandini2514",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}

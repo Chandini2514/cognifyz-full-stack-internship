@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudentHub – Student Registration Portal</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+    defer
+  ></script>
+  <script src="/js/validation.js" defer></script>
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <!-- Sticky Responsive Navigation Bar -->
+  <nav class="navbar navbar-expand-lg sticky-top portal-navbar" aria-label="Primary Navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <span class="brand-logo-mark" aria-hidden="true">SH</span>
+        <span class="brand-logo-text">StudentHub</span>
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link active" href="#home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#courses">Courses</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#features">Features</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#register">Register</a>
+          </li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <span class="session-pill">Session: <%= registrations.length %></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home" class="hero-section">
+    <div class="hero-backdrop-shape shape-one" aria-hidden="true"></div>
+    <div class="hero-backdrop-shape shape-two" aria-hidden="true"></div>
+    <div class="container position-relative">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-7 hero-animate">
+          <span class="hero-eyebrow">Cognifyz Internship &middot; Level 2 Intermediate</span>
+          <h1 class="hero-title">Launch Your Academic Journey with <span class="text-gradient">StudentHub</span></h1>
+          <p class="hero-subtitle">
+            A modern, multi-section student registration portal combining responsive Bootstrap 5 layouts,
+            custom CSS animations, real-time browser validation, and Express server-side verification.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mt-4 hero-cta-group">
+            <a href="#register" class="btn btn-portal-primary btn-lg">Register Now</a>
+            <a href="#courses" class="btn btn-portal-outline btn-lg">Explore Courses</a>
+          </div>
+        </div>
+
+        <div class="col-lg-5 hero-animate hero-delay">
+          <div class="hero-highlight-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge rounded-pill text-bg-light px-3 py-2 fw-semibold">Live Portal Snapshot</span>
+              <span class="status-dot-label"><span class="status-dot"></span> Express Active</span>
+            </div>
+            <div class="hero-metrics-grid">
+              <div class="metric-tile">
+                <strong><%= coursesCatalog.length %></strong>
+                <span>Curated Programs</span>
+              </div>
+              <div class="metric-tile">
+                <strong>2x</strong>
+                <span>Validation Layers</span>
+              </div>
+              <div class="metric-tile">
+                <strong><%= registrations.length %></strong>
+                <span>Session Signups</span>
+              </div>
+              <div class="metric-tile">
+                <strong>100%</strong>
+                <span>Responsive UI</span>
+              </div>
+            </div>
+            <p class="hero-card-note mb-0 mt-3">
+              Click any course below to pre-select it directly in the registration form.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-6">
+            <span class="section-tag">About StudentHub</span>
+            <h2 class="section-heading">Built for Clarity, Accessibility, and Reliable Enrollment</h2>
+            <p class="section-lead">
+              StudentHub streamlines academic registration into a fast, distraction-free portal. From discovering
+              available engineering and computing tracks to confirming accurate contact details, every step is
+              guided clearly across desktop, tablet, and mobile devices.
+            </p>
+          </div>
+          <div class="col-lg-6">
+            <div class="about-benefits-grid">
+              <article class="benefit-card">
+                <span class="benefit-number">01</span>
+                <h3>Guided Course Discovery</h3>
+                <p>Compare undergraduate, postgraduate, and career-ready tracks in one structured view.</p>
+              </article>
+              <article class="benefit-card">
+                <span class="benefit-number">02</span>
+                <h3>Instant Error Prevention</h3>
+                <p>Real-time JavaScript feedback highlights missing or malformed entries before submission.</p>
+              </article>
+              <article class="benefit-card">
+                <span class="benefit-number">03</span>
+                <h3>Trusted Server Verification</h3>
+                <p>Express independently re-validates every submission before rendering confirmation.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="section-padding section-tinted">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-tag">Academic Programs</span>
+          <h2 class="section-heading">Available Courses</h2>
+          <p class="section-lead">
+            Browse our active programs below and select one to jump directly to registration.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <% coursesCatalog.forEach((course) => { %>
+            <div class="col-12 col-md-6 col-lg-4">
+              <article class="card h-100 course-card">
+                <div class="course-card-accent"></div>
+                <div class="card-body d-flex flex-column p-4">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                    <span class="course-category-pill"><%= course.category %></span>
+                    <span class="course-duration"><%= course.duration %></span>
+                  </div>
+                  <h3 class="course-title"><%= course.title %></h3>
+                  <p class="course-desc flex-grow-1"><%= course.description %></p>
+                  <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-3">
+                    <span class="course-level"><%= course.level %></span>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline-primary course-select-btn"
+                      data-course-select="<%= course.title %>"
+                    >
+                      Select Course
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section-padding">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-tag">Portal Architecture</span>
+          <h2 class="section-heading">Key StudentHub Features</h2>
+          <p class="section-lead">
+            Designed with responsive Bootstrap components, modern CSS3 techniques, and Express + EJS reliability.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="feature-card h-100">
+              <div class="feature-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                  <path d="M8 20h8M12 18v2"></path>
+                </svg>
+              </div>
+              <h3>Responsive First</h3>
+              <p>Fluid Bootstrap grid and custom breakpoints adapt cleanly from 320px mobile to wide desktops.</p>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="feature-card h-100">
+              <div class="feature-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 12l2 2 4-4"></path>
+                  <circle cx="12" cy="12" r="9"></circle>
+                </svg>
+              </div>
+              <h3>Client Validation</h3>
+              <p>Live field feedback, digit counting, and progress tracking guide students as they type.</p>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="feature-card h-100">
+              <div class="feature-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"></path>
+                </svg>
+              </div>
+              <h3>Server Security</h3>
+              <p>Independent Express checks reject invalid POST requests even if browser checks are bypassed.</p>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="feature-card h-100">
+              <div class="feature-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 6h16M4 12h16M4 18h10"></path>
+                </svg>
+              </div>
+              <h3>Session Tracking</h3>
+              <p>Validated submissions appear immediately in temporary server memory during the active run.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration & Temporary Session Storage Section -->
+    <section id="register" class="section-padding section-tinted">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-tag">Enroll Online</span>
+          <h2 class="section-heading">Student Registration</h2>
+          <p class="section-lead">
+            Submit your details below. Both browser validation and Express server validation protect your entry.
+          </p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-8">
+            <div class="portal-form-card">
+              <% if (errorList && errorList.length > 0) { %>
+                <div id="serverErrorSummary" class="alert alert-danger portal-alert" role="alert" aria-live="polite">
+                  <h3 class="h6 fw-bold mb-2">Server Validation Failed:</h3>
+                  <ul class="mb-0 ps-3">
+                    <% errorList.forEach((error) => { %>
+                      <li><%= error %></li>
+                    <% }) %>
+                  </ul>
+                </div>
+              <% } %>
+
+              <div id="clientErrorSummary" class="alert alert-danger portal-alert is-hidden" role="alert" aria-live="polite">
+                <h3 class="h6 fw-bold mb-2">Please review the highlighted fields:</h3>
+                <ul id="clientErrorList" class="mb-0 ps-3"></ul>
+              </div>
+
+              <div id="formProgress" class="form-progress mb-4" aria-live="polite">
+                Fill in all 6 required fields to complete registration.
+              </div>
+
+              <form id="registrationForm" action="/register" method="POST" class="registration-form">
+                <div class="mb-3">
+                  <label for="fullName" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    class="form-control <%= errorsByField.fullName ? 'is-invalid' : '' %>"
+                    value="<%= formData.fullName || '' %>"
+                    placeholder="e.g., Chandini Sharma"
+                    minlength="2"
+                    maxlength="100"
+                    required
+                  >
+                  <small id="fullNameFeedback" class="field-feedback <%= errorsByField.fullName ? 'feedback-error' : '' %>">
+                    <%= errorsByField.fullName || 'Enter your first and last name (2–100 characters).' %>
+                  </small>
+                </div>
+
+                <div class="row g-3 mb-3">
+                  <div class="col-12 col-md-6">
+                    <label for="email" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      class="form-control <%= errorsByField.email ? 'is-invalid' : '' %>"
+                      value="<%= formData.email || '' %>"
+                      placeholder="e.g., student@example.com"
+                      required
+                    >
+                    <small id="emailFeedback" class="field-feedback <%= errorsByField.email ? 'feedback-error' : '' %>">
+                      <%= errorsByField.email || 'Use a valid email format like name@domain.com.' %>
+                    </small>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label for="phone" class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      class="form-control <%= errorsByField.phone ? 'is-invalid' : '' %>"
+                      value="<%= formData.phone || '' %>"
+                      placeholder="e.g., +91 98765 43210"
+                      pattern="[0-9+\-\s()]{10,20}"
+                      title="Enter a valid phone number containing 10 to 15 digits"
+                      required
+                    >
+                    <small id="phoneFeedback" class="field-feedback <%= errorsByField.phone ? 'feedback-error' : '' %>">
+                      <%= errorsByField.phone || 'Include 10 to 15 digits (spaces, +, -, () allowed).' %>
+                    </small>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="college" class="form-label fw-semibold">College Name <span class="text-danger">*</span></label>
+                  <input
+                    type="text"
+                    id="college"
+                    name="college"
+                    class="form-control <%= errorsByField.college ? 'is-invalid' : '' %>"
+                    value="<%= formData.college || '' %>"
+                    placeholder="e.g., National Institute of Technology"
+                    minlength="2"
+                    maxlength="150"
+                    required
+                  >
+                  <small id="collegeFeedback" class="field-feedback <%= errorsByField.college ? 'feedback-error' : '' %>">
+                    <%= errorsByField.college || 'Enter your college or university name.' %>
+                  </small>
+                </div>
+
+                <div class="mb-3">
+                  <label for="course" class="form-label fw-semibold">Course <span class="text-danger">*</span></label>
+                  <select
+                    id="course"
+                    name="course"
+                    class="form-select <%= errorsByField.course ? 'is-invalid' : '' %>"
+                    required
+                  >
+                    <option value="" disabled <%= !formData.course ? 'selected' : '' %>>-- Select your course --</option>
+                    <% courses.forEach((courseOption) => { %>
+                      <option
+                        value="<%= courseOption %>"
+                        <%= formData.course === courseOption ? 'selected' : '' %>
+                      >
+                        <%= courseOption %>
+                      </option>
+                    <% }) %>
+                  </select>
+                  <small id="courseFeedback" class="field-feedback <%= errorsByField.course ? 'feedback-error' : '' %>">
+                    <%= errorsByField.course || 'Choose one of the available programs.' %>
+                  </small>
+                </div>
+
+                <fieldset id="genderGroup" class="fieldset-group mb-4 <%= errorsByField.gender ? 'is-invalid' : '' %>">
+                  <legend class="form-label fw-semibold">Gender <span class="text-danger">*</span></legend>
+                  <div class="radio-grid">
+                    <% genders.forEach((genderOption, index) => { %>
+                      <label class="radio-option" for="gender-<%= index %>">
+                        <input
+                          type="radio"
+                          id="gender-<%= index %>"
+                          name="gender"
+                          class="form-check-input mt-0"
+                          value="<%= genderOption %>"
+                          <%= formData.gender === genderOption ? 'checked' : '' %>
+                          <%= index === 0 ? 'required' : '' %>
+                        >
+                        <span><%= genderOption %></span>
+                      </label>
+                    <% }) %>
+                  </div>
+                  <small id="genderFeedback" class="field-feedback <%= errorsByField.gender ? 'feedback-error' : '' %>">
+                    <%= errorsByField.gender || 'Select one option.' %>
+                  </small>
+                </fieldset>
+
+                <div class="row g-2">
+                  <div class="col-12 col-sm-8">
+                    <button type="submit" class="btn btn-portal-primary w-100 py-2">Submit Registration</button>
+                  </div>
+                  <div class="col-12 col-sm-4">
+                    <button type="button" id="resetFormBtn" class="btn btn-outline-secondary w-100 py-2">Clear Form</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Temporary Session Storage Table -->
+        <div class="row justify-content-center mt-4">
+          <div class="col-12 col-lg-10">
+            <div class="portal-form-card">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <h3 class="h5 fw-bold mb-0">Temporary Session Storage</h3>
+                <span class="badge rounded-pill text-bg-primary px-3 py-2">
+                  <%= registrations.length %> <%= registrations.length === 1 ? 'Record' : 'Records' %> Stored
+                </span>
+              </div>
+              <p class="small text-warning-emphasis mb-3">
+                Registrations are held temporarily in server memory for this running session only and reset when the server restarts.
+              </p>
+
+              <% if (registrations.length === 0) { %>
+                <p class="text-secondary mb-0">No students registered in this session yet. Submit the form above to add a record.</p>
+              <% } else { %>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0 portal-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>College</th>
+                        <th>Course</th>
+                        <th>Gender</th>
+                        <th>Registered At</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <% registrations.forEach((entry) => { %>
+                        <tr>
+                          <td><%= entry.id %></td>
+                          <td><%= entry.fullName %></td>
+                          <td><%= entry.email %></td>
+                          <td><%= entry.phone %></td>
+                          <td><%= entry.college %></td>
+                          <td><%= entry.course %></td>
+                          <td><%= entry.gender %></td>
+                          <td><%= entry.registeredAt %></td>
+                        </tr>
+                      <% }) %>
+                    </tbody>
+                  </table>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="portal-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-5">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="brand-logo-mark" aria-hidden="true">SH</span>
+            <span class="fw-bold fs-5 text-white">StudentHub</span>
+          </div>
+          <p class="footer-text mb-0">
+            Cognifyz Technologies Full Stack Development Internship &ndash; Task 3: Advanced CSS Styling and Responsive Design.
+          </p>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#register">Register</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4">
+          <h3 class="footer-heading">Contact &amp; Links</h3>
+          <ul class="footer-links">
+            <li>Email: <a href="mailto:admissions@studenthub.example">admissions@studenthub.example</a></li>
+            <li>Location: Academic Innovation Campus</li>
+            <li>
+              <a href="https://github.com/Chandini2514/cognifyz-full-stack-internship" target="_blank" rel="noopener noreferrer">
+                GitHub Repository
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom mt-4 pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+        <p class="mb-0">&copy; 2026 StudentHub Portal &middot; Built with Bootstrap 5, CSS3, Express &amp; EJS</p>
+        <a href="#home" class="footer-top-link">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" id="backToTopBtn" class="back-to-top-btn" aria-label="Scroll back to top" title="Back to top">
+    &uarr;
+  </button>
+</body>
+</html>
