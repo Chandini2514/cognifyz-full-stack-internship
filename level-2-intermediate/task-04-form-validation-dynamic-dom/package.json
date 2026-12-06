@@ -1,0 +1,25 @@
+{
+  "name": "studenthub-task4-advanced-validation-dom",
+  "version": "1.0.0",
+  "description": "StudentHub – Advanced Multi-Step Registration, Complex Validation, Dynamic DOM & Client-Side Routing (Task 4)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "cognifyz",
+    "internship",
+    "validation",
+    "dom-manipulation",
+    "client-side-routing",
+    "history-api",
+    "express",
+    "ejs"
+  ],
+  "author": "Chandini2514",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}
